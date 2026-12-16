@@ -1,0 +1,23 @@
+{
+  "name": "qup-admin",
+  "version": "0.1.0",
+  "private": true,
+  "description": "admin.qupda.com — visit analytics for the qupda.com sites (Next.js)",
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
+  },
+  "dependencies": {
+    "jose": "^6.3.1",
+    "next": "^16.5.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "server-only": "^0.0.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  }
+}

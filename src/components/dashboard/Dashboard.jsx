@@ -5,6 +5,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { api } from "@/lib/api";
 import { formatDay, formatDecimal, formatNumber } from "@/lib/format";
 import { Alert, Button, Card, cx } from "../ui";
+import { PackagesCard } from "./PackagesCard";
 import { countryRows, deviceRows, LiveCard, Ranked, Stat, TabbedList } from "./parts";
 import { VisitsChart } from "./VisitsChart";
 
@@ -213,6 +214,9 @@ export function Dashboard({ admin }) {
                 </div>
               </Card>
             )}
+
+            {/* Not tied to a site, so only on the "All sites" view */}
+            {site === "all" && <PackagesCard from={from} to={to} />}
 
             <div className="grid gap-5 md:grid-cols-2">
               <TabbedList

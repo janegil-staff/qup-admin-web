@@ -34,3 +34,19 @@ export function formatDay(day, opts = { day: "numeric", month: "short" }) {
   const [y, m, d] = day.split("-").map(Number);
   return new Intl.DateTimeFormat("en-GB", { ...opts, timeZone: "UTC" }).format(new Date(Date.UTC(y, m - 1, d)));
 }
+
+const relative = new Intl.RelativeTimeFormat("en-GB", { numeric: "auto" });
+
+/** "5 minutes ago", "yesterday". */
+export function timeAgo(date) {
+  const seconds = Math.round((new Date(date).getTime() - Date.now()) / 1000);
+  const units = [
+    ["day", 86_400],
+    ["hour", 3_600],
+    ["minute", 60],
+  ];
+  for (const [unit, size] of units) {
+    if (Math.abs(seconds) >= size) return relative.format(Math.round(seconds / size), unit);
+  }
+  return "just now";
+}
